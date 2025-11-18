@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+
+  <style>
+
+    /* ---------- GENERAL PAGE SETTINGS ---------- */
+    html, body {
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .section {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ---------- SECTION 1 (Dashboard) ---------- */
+    #section1 {
+      background: url('https://wallpaperaccess.com/full/5651999.jpg') center/cover no-repeat fixed;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #d165f5;
+      margin: 0;
+    }
+
+    .cloud {
+      position: absolute;
+      background: white;
+      padding: 40px 80px;
+      border-radius: 50px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      text-align: center;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-10px); }
+      100% { transform: translate(-50%, -50%) translateY(0); }
+    }
+
+    .center-position {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .menu-box {
+      position: absolute;
+      background: rgba(255,255,255,0.9);
+      padding: 15px 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      font-size: 20px;
+      font-weight: 600;
+      color: #d165f5;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .menu-box:hover {
+      transform: scale(1.07);
+      background: #e6ffe6;
+    }
+
+    .top-right { top: 8%; right: 6%; }
+    .top-left { top: 8%; left: 6%; }
+    .bottom-left { bottom: 8%; left: 6%; }
+    .bottom-right { bottom: 8%; right: 6%; }
+    .bottom-center { bottom: 6%; left: 45%; }
+
+    /* POPUP COMMON STYLES */
+    .popup-bg {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(3px);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .popup-window {
+      background: white;
+      padding: 50px;
+      width: 1000px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      animation: pop 0.3s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .popup-text {
+      flex: 1;
+      font-size: 18.5px;
+    }
+
+    .popup-image {
+      width: 250px;
+      height: 250px;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    .close-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #d165f5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover {
+      background: #a445c1;
+    }
+
+    /* ---------- SECTION 2 (About Me) ---------- */
+    #aboutSection {
+      background: #0b0b14;
+      color: white;
+      text-align: center;
+      padding: 80px 0;
+      font-size: 32px;
+      line-height: 1.5;
+    }
+
+    .about-container {
+      width: 65%;
+      margin: auto;
+      background: rgba(255,255,255,0.12);
+      padding: 50px;
+      border-radius: 25px;
+      backdrop-filter: blur(4px);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ========= SECTION 1: Dashboard ========= -->
+<div class="section" id="section1">
+
+  <div class="cloud center-position">
+    <h1>💫 My Portfolio 💫</h1>
+    <h1>From Tomasz Rudzinski</h1>
+  </div>
+
+  <div class="menu-box top-right" id="personalBtn">📄 Personal Information 📄</div>
+  <div class="menu-box top-left" id="practicalBtn">🛠️ Practical Experience 🛠️</div>
+  <div class="menu-box bottom-left" id="schoolBtn">🏫 School Education 🏫</div>
+  <div class="menu-box bottom-right" id="skillsBtn">⭐ Personal Skills ⭐</div>
+  <div class="menu-box bottom-center" id="hobbyBtn">🥊 My Hobbys 🥊</div>
+
+</div>
+
+<!-- ========= SECTION 2: About Me ========= -->
+<section id="aboutSection">
+  <div class="about-container">
+    <h1>About Me</h1>
+
+    <p>
+              Please note that this is my first website I created. I really hope you like it :)
+       My name is Tomasz Rudzinski and im 18 years old. I was born in Poland
+       but in 2015 me with my parents and sister moved to worms germany.
+       my school eduction started in poland and I started with primary school in zbaszynek, but at the 
+       end of first class we moved to germany. Then I went to the primary school neusatz in Worms, I could 
+       not speak german but i learned it very quick. After the fourth grade I went to secondary school Westend
+       in Worms to the 10th grade. And now I am in Karlhoffman schule Worms and I am learning IT.
+       My first Internship was in my 9th grade at Obi in Worms as a salesman. In the 10th grade I wanted to find
+       apprenticehip so toom baumarkt offered me a temporary help as a salesman. But honestly they only used me
+       and i did not find apprenticehip. Because of this i worked full time at freddys hühnerhof in production
+       for almost 1 year. And i think in january of 2025 i send a my cv to the karl hofmann schule worms for IT and
+       I got accepted. To this point I really love it. I am still in a learning phase of tech and at this point i learn:
+       C#, MySQL, ftp server, Powerpoint, Word, managing passwords ... . I think I can work really well in team. I am always
+       punctual, and alway respectful to my teachers and colleges. I am very resillience because of the sports I do.
+       And I am very friendly person :). Since I was 9 years old I started with Kickboxing. And still to this day
+       I still go there. I also was in some Tournaments. In the beginning of this year (2025) I even
+       got my blackbelt and I became a Kickbox trainer.I also go to the gym often. Lately i really started loving to code. In the Freetime I
+       love to fisch (I also have permit to fich because I took a fisching course 2 years ago). And on the weekends I really
+       love spending time with my family. I hope you liked my first Website about my Portfolio :D.
+    </p>
+  </div>
+</section>
+
+
+  <!-- ---------- Personal Info Popup ---------- -->
+  <div id="popup-personal-bg" class="popup-bg">
+    <div class="popup-window">
+      <div class="popup-content">
+        <div class="popup-text">
+          <h2>📄 Personal Information 📄</h2>
+          <p><strong>Name: </strong> Tomasz Rudzinski</p>
+          <p><strong>Age: </strong> 18</p>
+          <p><strong>Location: </strong> 67549 Worms Germany</p>
+          <p><strong>Address: </strong> Liebenauerstraße 29</p>
+          <p><strong>Tel. nr. : </strong> 015566881251</p>
+          <p><strong>E-Mail: </strong> tomekizuza@gmail.com</p>
+          <p><strong>Date and Place of Birth: </strong> Sulechow (Poland)</p>
+        </div>
+        <img class="popup-image" src="https://www.romantic-cities.com/fileadmin/_processed_/2/3/csm_Worms_Dom_Luftaufnahme_RPT-2021-001_Ketz_e1c5f429af.jpg" alt="Profile Picture" />
+      </div>
+      <button class="close-btn" onclick="closePersonalPopup()">Close</button>
+    </div>
+  </div>
+
+  <!-- ---------- Practical Experience Popup ---------- -->
+  <div id="popup-practical-bg" class="popup-bg">
+    <div class="popup-window">
+      <div class="popup-content">
+        <div class="popup-text">
+          <h2>🛠️ Practical Experience 🛠️</h2>
+          <p><strong>06.02.2023 - 14.02.2023: </strong>School Internship at Obi Worms as a salesman</p>
+          <p><strong>01.02.2024 - 22.07.2024: </strong>Temporary help at Toom-Baumarkt-Grünstadt as a salesman</p>
+          <p><strong>02.09.2024 - 30.06.2025: </strong>Full Time Job at Freddys Hühnerhof as a production worker</p>
+        </div>
+        <img class="popup-image" src="https://www.freddyshuehnerhof.de/wp-content/uploads/2016/12/lagerhalle2.jpg" />
+      </div>
+      <button class="close-btn" onclick="closePracticalPopup()">Close</button>
+    </div>
+  </div>
+
+<!-- ---------- School Education Popup ---------- -->
+<div id="popup-school-bg" class="popup-bg">
+  <div class="popup-window">
+    <div class="popup-content">
+      <div class="popup-text">
+        <h2>🏫 School Education 🏫</h2>
+        <p><strong>📄2014-2015📄: </strong> Primary School in Zbaszynek in Poland</p>
+        <p><strong>📄2015-2018📄: </strong> Primary School Neusatz in Worms</p>
+        <p><strong>📄2018-2024📄: </strong> Secondary School Westend in Worms</p>
+        <p><strong>📄2025-now📄: </strong>  Karl-Hofmann-Schule in worms</p>
+      </div>
+
+      <div style="display:flex; flex-direction:row; gap:15px;">
+        <img class="popup-image" src="https://www.worms.de/neu-de-wAssets/img/bildung-bieten/schulen/Neusatzschule_Foto-BBertram-3.jpg" />
+        <img class="popup-image" src="https://www.worms.de/neu-de-wAssets/img/schulen/westend-realschule/Westendschule_002_Foto-IR.JPG" />
+        <img class="popup-image" src="https://www.worms.de/de-wAssets/img/taris/buergerservice/gebaeude/zoom/ee759fb3ee6c496d0.08766236.jpg" />
+      </div>
+    </div>
+
+    <button class="close-btn" onclick="closeSchoolPopup()">Close</button>
+  </div>
+</div>
+
+<!-- ---------- Hobbies Popup ---------- -->
+<div id="popup-hobby-bg" class="popup-bg">
+  <div class="popup-window">
+    <div class="popup-content">
+      <div class="popup-text">
+        <h2>🥊 My Hobbys 🥊</h2>
+        <p><strong>🥋Sport🥋: </strong> Kick-Boxing, Fitness</p>
+        <p><strong>📡Technology📡: </strong> Coding</p>
+        <p><strong>🎣Free time🎣: </strong> Fiching and spending time with Family/Friends</p>
+      </div>
+
+      <img class="popup-image"
+        src="https://buffalokickbox.com/wp-content/uploads/2021/12/5-Kickboxing-Benefits-That-Will-Encourage-You-to-Hit-the-Gym.jpeg"
+        alt="Hobby Image">
+    </div>
+
+    <button class="close-btn" onclick="closeHobbyPopup()">Close</button>
+  </div>
+</div>
+
+
+<!-- ---------- Personal Skills Popup ---------- -->
+<div id="popup-skills-bg" class="popup-bg">
+  <div class="popup-window">
+    <div class="popup-content">
+      <div class="popup-text">
+        <h2>⭐ Personal Skills ⭐</h2>
+        <p><strong>💻 Technical Skills💻: </strong> Computer knowledge, IT basics, Microsoft Office</p>
+        <p><strong>🤝 Social Skills🤝: </strong> Teamwork, punctuality, respectful, resilience, friendly</p>
+        <p><strong>🌍 Languages🌍: </strong> Polish (native), German (fluent), English (good)</p>
+      </div>
+
+      <img class="popup-image"
+        src="https://cdn-icons-png.flaticon.com/512/8920/8920474.png"
+        alt="Skills Icon">
+    </div>
+
+    <button class="close-btn" onclick="closeSkillsPopup()">Close</button>
+  </div>
+</div>
+
+
+  <!-- ---------- Scripts ---------- -->
+  <script>
+    const personalBtn = document.getElementById("personalBtn");
+    const practicalBtn = document.getElementById("practicalBtn");
+    const personalPopup = document.getElementById("popup-personal-bg");
+    const practicalPopup = document.getElementById("popup-practical-bg");
+    const cloud = document.querySelector(".cloud.center-position");
+
+    // Personal Info
+    personalBtn.addEventListener("click", () => {
+      personalPopup.style.display = "flex";
+      cloud.style.display = "block"; // Cloud bleibt sichtbar
+    });
+
+    function closePersonalPopup() {
+      personalPopup.style.display = "none";
+    }
+
+    // Practical Experience
+    practicalBtn.addEventListener("click", () => {
+      practicalPopup.style.display = "flex";
+      cloud.style.display = "none"; // Cloud ausblenden
+    });
+
+    function closePracticalPopup() {
+      practicalPopup.style.display = "none";
+      cloud.style.display = "block"; // Cloud wieder einblenden
+    }
+
+    const schoolBtn = document.getElementById("schoolBtn");
+const schoolPopup = document.getElementById("popup-school-bg");
+
+// School Education
+schoolBtn.addEventListener("click", () => {
+  schoolPopup.style.display = "flex";
+  cloud.style.display = "none";
+});
+
+function closeSchoolPopup() {
+  schoolPopup.style.display = "none";
+  cloud.style.display = "block";
+}
+
+const hobbyBtn = document.getElementById("hobbyBtn");
+const hobbyPopup = document.getElementById("popup-hobby-bg");
+
+// Hobbies
+hobbyBtn.addEventListener("click", () => {
+  hobbyPopup.style.display = "flex";
+  cloud.style.display = "none";
+});
+
+function closeHobbyPopup() {
+  hobbyPopup.style.display = "none";
+  cloud.style.display = "block";
+}
+
+
+const skillsBtn = document.getElementById("skillsBtn");
+const skillsPopup = document.getElementById("popup-skills-bg");
+
+// Personal Skills
+skillsBtn.addEventListener("click", () => {
+  skillsPopup.style.display = "flex";
+  cloud.style.display = "none";
+});
+
+function closeSkillsPopup() {
+  skillsPopup.style.display = "none";
+  cloud.style.display = "block";
+}
+
+
+  </script>
+
+</body>
+</html>
